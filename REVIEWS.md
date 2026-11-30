@@ -17,7 +17,7 @@ for how this works, including how to verify the attestations.
 
 | File | Reviewer | Date | Blob SHA | Source |
 |------|----------|------|----------|--------|
-| .github/workflows/pr-re-review.yml | mikal | 2026-10-20 | 501583b681bc | development@97f5904b313d |
+| .github/workflows/pr-re-review.yml | mikal | 2026-11-16 | 0f38d90143c9 | development@28ebac12ef1a |
 | .github/workflows/pr-retest.yml | mikal | 2026-10-20 | 189610eb241b | development@97f5904b313d |
 | .github/workflows/prune-reviews.yml | mikal | 2026-11-25 | e26503ce741b | development@ba5b12a0ff28 |
 | renovate.json | mikal | 2026-11-17 | 34bc3ba88cc9 | development@eb964fc3f69b |
