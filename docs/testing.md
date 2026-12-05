@@ -9,11 +9,12 @@ static binary, and the tests are Python.
 
 `pre-commit run --all-files` runs everything: shellcheck over
 `tools/`, actionlint over the workflows, Biome over the
-JavaScript and CSS, the consistency checker, and
-`tools/verify-vendor-deps.sh`, which hashes the vendored Lit and
-morphdom bundles against the digests pinned in its own source
-(see [vendoring.md](vendoring.md)). Install pre-commit with `pip
-install pre-commit` and enable it with `pre-commit install`.
+JavaScript and CSS, the consistency checker, the source size
+ratchet, and `tools/verify-vendor-deps.sh`, which hashes the
+vendored Lit and morphdom bundles against the digests pinned in
+its own source (see [vendoring.md](vendoring.md)). Install
+pre-commit with `pip install pre-commit` and enable it with
+`pre-commit install`.
 
 Biome (https://biomejs.dev) lints and format-checks the
 JavaScript and CSS. `tools/run-biome.sh` fetches the pinned,
@@ -41,6 +42,34 @@ values, no color literals outside `tokens.css`, `sf-` name
 prefixes, component import and API purity, `--sf-brand` staying
 in page chrome, and demo.html rendering every primitive. It runs
 as a pre-commit hook and in CI, and prints one line per finding.
+
+## The source size ratchet
+
+`tools/source-size-ratchet.py` is copied verbatim from
+shakenfist/development's `templates/source-size-ratchet/` and
+must stay byte-identical to it: fix it there and re-sync, so
+that one review of the template is a review of every copy. It
+counts the lines of every tracked source file -- JavaScript,
+CSS, Python and shell here -- and fails when one is longer than
+its entry in `tools/source-size-baseline`, or crosses 1,500
+lines with no entry at all.
+
+The baseline is empty today, because no file here is over 1,500
+lines. When one gets there, the pull request that takes it over
+adds its line, sorted by path, and says in its description why
+the file should grow rather than split; a later pull request
+that grows it further raises the entry the same way. That hand
+edit is the point of the baseline: growth that only shows up
+across fifty diffs is invisible to a review scoped to one, and
+a one-line baseline diff is not. Shrinking needs no edit --
+`tools/source-size-ratchet.py --update` lowers entries and drops
+files that fell under the threshold, and never raises one.
+
+`tools/source-size-exclude` holds the vendored bundles, which
+nobody reviews here and which therefore owe no reason for their
+length. Exclude generated and vendored trees and nothing else: a
+hand-written file that is merely long belongs in the baseline,
+where its length is visible.
 
 ## The test suite
 

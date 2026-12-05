@@ -22,7 +22,11 @@ repository-only:
   `consistency-check.py` (the mechanical design-system rules),
   `verify-vendor-deps.sh` (hashes the vendored Lit and morphdom
   bundles against pinned digests, gating both the pre-commit run
-  and `vendor.sh`).
+  and `vendor.sh`), `source-size-ratchet.py` (stops a source file
+  over 1,500 lines growing without a reviewed edit to
+  `source-size-baseline`; an import from
+  shakenfist/development's template, so re-synced rather than
+  edited here).
 - `tests/` -- pytest suite: Playwright browser tests for the
   components and theme script, vendor.sh round-trip tests, and
   tests for the consistency checker and the dependency pinning.
