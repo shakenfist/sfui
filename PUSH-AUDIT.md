@@ -137,14 +137,17 @@ copy lives in shakenfist/development at
 !!! note "In this project"
 
     sfui tracks whole-file human review (`REVIEWS.md`), so the first
-    bullet's repeated-review cost applies in full. sfui has not
-    adopted the source-size ratchet, so the push auditor applies its
-    1,500-line rule by hand. The vendored `lit-core.min.js` and
-    `morphdom-umd.js` are exempt as vendored trees. `sf.css` is
-    already past 800 lines: a change that grows it is the moment to
-    ask whether a group of primitives should move into a file of its
-    own, remembering that any new distributable file must also join
-    `tools/vendor.sh` and the Layout list in `docs/vendoring.md`.
+    bullet's repeated-review cost applies in full. The ratchet is
+    `tools/source-size-ratchet.py`, run by pre-commit and by the
+    `pre-commit run --all-files` in `functional-tests.yml`; its
+    baseline, `tools/source-size-baseline`, is empty, because no file
+    here is over 1,500 lines yet. The vendored `lit-core.min.js` and
+    `morphdom-umd.js` are listed in `tools/source-size-exclude` as
+    vendored trees. `sf.css` is already past 800 lines: a change that
+    grows it is the moment to ask whether a group of primitives should
+    move into a file of its own, remembering that any new
+    distributable file must also join `tools/vendor.sh` and the Layout
+    list in `docs/vendoring.md`.
 
 <!-- shared-block: plan-references-in-code v1 -->
 Plan references in code (shared block; do not edit -- the

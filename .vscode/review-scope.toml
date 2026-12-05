@@ -22,6 +22,11 @@ include = [
     '*.yml',
     '*.yaml',
     '*.json',
+    # Hand-written reasoning with no extension: one line per vendored
+    # or generated tree the source size ratchet does not measure, each
+    # with the reason it is not reviewed here. No pattern above matches
+    # it, so it is named.
+    'tools/source-size-exclude',
 ]
 
 # Named here rather than merely left out of include above, so that
@@ -46,6 +51,12 @@ exclude = [
     # Rewritten daily by the export-repo-config workflow from the
     # GitHub API; a snapshot of settings, not something a human wrote.
     '.github/exported-config/*',
+    # Rewritten in full by tools/source-size-ratchet.py on every
+    # --update, so no review mark on it survives. The hand edits it
+    # takes -- raising an entry, or adding a file that has just crossed
+    # 1,500 lines -- are one-line diffs reviewed in the pull request
+    # that makes them, with the reason in its description.
+    'tools/source-size-baseline',
     '.gitignore',           # tool configuration, no behaviour of its own
     'LICENSE',              # verbatim licence text
 ]

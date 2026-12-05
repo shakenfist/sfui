@@ -1,0 +1,15 @@
+# Patterns, one per line, for tracked source that nobody reviews here
+# and so owes no reason for its length. Matched with fnmatch against
+# repository-relative paths and anchored at the repository root, so
+# '*' crosses '/'. Written down even though neither file is over the
+# threshold today, because the reason does not depend on today's line
+# counts.
+
+# Vendored upstream bundles, fetched and digest-pinned by
+# tools/vendor.sh and tools/verify-vendor-deps.sh. A finding in either
+# has to be fixed upstream and re-vendored, or the next sync discards
+# it, so their length is not a question for a reviewer here.
+# tools/verify-vendor-deps.sh, which is what this repository actually
+# reviews about them, is itself counted.
+lit-core.min.js
+morphdom-umd.js
