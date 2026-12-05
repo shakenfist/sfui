@@ -42,9 +42,60 @@ the source commit it was vendored from.
   https://unpkg.com/morphdom@2.7.7/dist/morphdom-umd.js. Consumers
   use it directly for poll-and-morph page refresh -- fetching a
   fresh fragment and morphing it into the live DOM so scroll
-  position, focus and open disclosures survive a refresh. Like Lit,
+  position, focus and text selection survive a refresh. Like Lit,
   a single file with no npm and no build step, a property to
   preserve.
+
+  **What survives a morph, and what does not.** morphdom
+  mutates live nodes in place rather than replacing them, and
+  that -- not a list of preserved properties -- is the whole
+  mechanism. State the browser hangs off an element's identity
+  comes along for free: scroll offsets, focus, text selection,
+  hover, and the internal JavaScript state of a custom element
+  such as `sf-data-table`'s chosen sort order. State expressed
+  in the markup does not, because making the live node match the
+  incoming markup is precisely the morph's job. The four
+  elements it special-cases (`OPTION`, `INPUT`, `TEXTAREA`,
+  `SELECT`) are not exceptions to that: they sync `value`,
+  `checked`, `disabled` and `selectedIndex` as *properties*
+  because setting the attributes alone would not take effect, so
+  a morph overwrites what the operator has typed into a field
+  with whatever the server rendered.
+
+  An open `<details>` is the case that bites. It reads as UI
+  state to the operator, who opened it and whose server has no
+  idea they did, but it is an attribute to the DOM, so a morph
+  closes every disclosure they opened and re-opens any the
+  server renders `open`. Preserving it takes an
+  `onBeforeElUpdated` hook. morphdom calls that hook before it
+  syncs attributes, so mutating the incoming element there is
+  what lands on the live one:
+
+      morphdom(live, fresh, {
+          childrenOnly: true,
+          onBeforeElUpdated: function (fromEl, toEl) {
+              if (fromEl.tagName === 'DETAILS') {
+                  // The live open state wins in both
+                  // directions: a disclosure the operator
+                  // opened stays open and one they closed stays
+                  // closed, whatever the server's default is.
+                  if (fromEl.open) {
+                      toEl.setAttribute('open', '');
+                  } else {
+                      toEl.removeAttribute('open');
+                  }
+              }
+              return true;
+          }
+      });
+
+  The same hook is where a page defends any other live state the
+  server cannot know about. Returning `false` skips an element
+  and its subtree entirely, which is how kerbside's poll keeps a
+  half-confirmed two-step button from being repainted into one
+  that looks unarmed and fires on the next click. See
+  [components.md](components.md) for the rest of what a polling
+  page has to get right, and why sfui ships no polling helper.
 
 Each file carries a local provenance header comment naming its
 version, upstream URL and licence, and each is pinned by SHA-256
