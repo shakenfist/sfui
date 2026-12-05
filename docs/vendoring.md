@@ -93,7 +93,9 @@ the source commit it was vendored from.
   server cannot know about. Returning `false` skips an element
   and its subtree entirely, which is how kerbside's poll keeps a
   half-confirmed two-step button from being repainted into one
-  that looks unarmed and fires on the next click.
+  that looks unarmed and fires on the next click. See
+  [components.md](components.md) for the rest of what a polling
+  page has to get right, and why sfui ships no polling helper.
 
 Each file carries a local provenance header comment naming its
 version, upstream URL and licence, and each is pinned by SHA-256
