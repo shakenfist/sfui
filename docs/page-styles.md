@@ -196,7 +196,11 @@ left is the page's own business. The page:
 A page that repaints its content from a template (morphdom, or
 `innerHTML`) must keep the dialog out of the repainted region:
 a repaint copies the rendered value over whatever the operator
-has typed.
+has typed. That holds for morphdom as much as for `innerHTML` --
+its `INPUT` and `TEXTAREA` handlers assign the incoming value
+onto the live field -- and it is one instance of a general rule.
+See the morphdom entry in [vendoring.md](vendoring.md) for which
+live state a morph keeps and which it overwrites.
 
 The backdrop's `var(--sf-bg)` has a fallback, `Canvas`, the
 system color for a page background. Engines before Chromium 122
