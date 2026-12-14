@@ -71,6 +71,30 @@ length. Exclude generated and vendored trees and nothing else: a
 hand-written file that is merely long belongs in the baseline,
 where its length is visible.
 
+The tool has a second pass over line-comment blocks: a run of
+more than 15 comment lines is oversize. Blank lines inside a run
+neither count towards it nor end it, so stanzas separated only
+by blank lines are measured as one block. It reads files with a
+`#` or `//` line comment, so `.css` (whose banners are `/* */`,
+and which `sf.css` is full of) is measured by the length ratchet
+only, while the workflows, `.pre-commit-config.yaml` and
+`.vscode/review-scope.toml` are in scope. Each file's total of
+oversize blocks and its longest block are tracked as a pair in
+`tools/comment-block-baseline`, with exclusions in
+`tools/comment-block-exclude`. That half is not adopted here --
+neither file exists -- so blocks are counted and noted, not
+enforced. `--report` lists them, and `--init` takes `both`,
+`comments` or `length` to choose which baseline to write.
+
+Before adopting the comment half, list `morphdom-umd.js` and the
+files imported verbatim from shakenfist/development
+(`tools/source-size-ratchet.py`, `tools/ci-prune-reviews.sh` and
+the copied workflows) in `comment-block-exclude`: their comments
+can only be shortened upstream. The local scripts with oversize
+blocks (`tools/vendor.sh`, `tools/verify-vendor-deps.sh` and
+`tools/review-tracking.sh`) take baseline entries written by
+`--init comments`, not exclusions.
+
 ## The test suite
 
 The tests are pytest, with Playwright driving the real files in
