@@ -71,6 +71,19 @@ length. Exclude generated and vendored trees and nothing else: a
 hand-written file that is merely long belongs in the baseline,
 where its length is visible.
 
+The tool has a second pass over line-comment blocks: a run of 15
+or more consecutive comment or blank lines is oversize, and each
+file's total of oversize blocks and its longest block are tracked
+as a pair in `tools/comment-block-baseline`, with exclusions in
+`tools/comment-block-exclude`. That half is not adopted here --
+neither file exists -- so blocks are counted and noted, not
+enforced. `--report` lists them, and `--init` takes `both`,
+`comments` or `length` to choose which baseline to write. Before
+adopting the comment half, list `morphdom-umd.js` and the files
+imported verbatim from shakenfist/development (`tools/ci-prune-reviews.sh`
+and the copied workflows) in `comment-block-exclude`: their
+comments can only be shortened upstream.
+
 ## The test suite
 
 The tests are pytest, with Playwright driving the real files in
