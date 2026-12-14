@@ -144,8 +144,8 @@ copy lives in shakenfist/development at
     here is over 1,500 lines yet. The ratchet's comment-block half
     (`tools/comment-block-baseline`, `tools/comment-block-exclude`)
     is not adopted: blocks are noted, not enforced. The vendored
-    `lit-core.min.js` and `morphdom-umd.js` are listed in `tools/source-size-exclude` as
-    vendored trees. `sf.css` is already past 800 lines: a change that
+    `lit-core.min.js` and `morphdom-umd.js` are listed in
+    `tools/source-size-exclude` as vendored trees. `sf.css` is already past 800 lines: a change that
     grows it is the moment to ask whether a group of primitives should
     move into a file of its own, remembering that any new
     distributable file must also join `tools/vendor.sh` and the Layout

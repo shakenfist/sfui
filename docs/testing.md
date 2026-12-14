@@ -74,7 +74,11 @@ where its length is visible.
 The tool has a second pass over line-comment blocks: a run of
 more than 15 comment lines is oversize. Blank lines inside a run
 neither count towards it nor end it, so stanzas separated only
-by blank lines are measured as one block. Each file's total of
+by blank lines are measured as one block. It reads files with a
+`#` or `//` line comment, so `.css` (whose banners are `/* */`,
+and which `sf.css` is full of) is measured by the length ratchet
+only, while the workflows, `.pre-commit-config.yaml` and
+`.vscode/review-scope.toml` are in scope. Each file's total of
 oversize blocks and its longest block are tracked as a pair in
 `tools/comment-block-baseline`, with exclusions in
 `tools/comment-block-exclude`. That half is not adopted here --

@@ -121,6 +121,6 @@ repos:
         pass_filenames: false
         # Any tracked file the tool measures, either baseline or either
         # exclude file can change the verdict, including on a commit
-        # that touches only one of the latter, so there is no `files:`
+        # that touches only one of those files, so there is no `files:`
         # pattern that is not narrower than what the check reads.
         always_run: true
