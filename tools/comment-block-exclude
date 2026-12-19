@@ -15,3 +15,4 @@ tools/review-tracking.sh
 .github/workflows/pr-re-review.yml
 .github/workflows/pr-retest.yml
 .github/workflows/prune-reviews.yml
+tools/source-size-ratchet.py
