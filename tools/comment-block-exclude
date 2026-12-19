@@ -1,0 +1,17 @@
+# Patterns, one per line, for tracked source whose comments nobody
+# reviews here. Same format as tools/source-size-exclude: fnmatch
+# against repository-relative paths, anchored at the repository root.
+
+# Vendored upstream bundle, fetched and digest-pinned by
+# tools/vendor.sh and tools/verify-vendor-deps.sh. Its 26-line header
+# is morphdom's own and can only change upstream.
+morphdom-umd.js
+
+# Copied byte for byte from shakenfist/development's
+# templates/review-tracking/ and templates/ci-review-automation/. Their
+# comments can only be shortened in the template and re-synced.
+tools/ci-prune-reviews.sh
+tools/review-tracking.sh
+.github/workflows/pr-re-review.yml
+.github/workflows/pr-retest.yml
+.github/workflows/prune-reviews.yml

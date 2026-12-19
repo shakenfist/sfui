@@ -81,19 +81,19 @@ only, while the workflows, `.pre-commit-config.yaml` and
 `.vscode/review-scope.toml` are in scope. Each file's total of
 oversize blocks and its longest block are tracked as a pair in
 `tools/comment-block-baseline`, with exclusions in
-`tools/comment-block-exclude`. That half is not adopted here --
-neither file exists -- so blocks are counted and noted, not
-enforced. `--report` lists them, and `--init` takes `both`,
-`comments` or `length` to choose which baseline to write.
+`tools/comment-block-exclude`. That half is enforced here:
+lengthening an oversize block, or adding one, fails the check until
+its file's entry is raised by hand, with the reason in the pull
+request description. `--update` lowers entries as blocks shrink,
+`--report` lists the blocks, and `--init` takes `both`, `comments`
+or `length` to choose which baseline to write.
 
-Before adopting the comment half, list `morphdom-umd.js` and the
-files imported verbatim from shakenfist/development
-(`tools/source-size-ratchet.py`, `tools/ci-prune-reviews.sh` and
-the copied workflows) in `comment-block-exclude`: their comments
-can only be shortened upstream. The local scripts with oversize
-blocks (`tools/vendor.sh`, `tools/verify-vendor-deps.sh` and
-`tools/review-tracking.sh`) take baseline entries written by
-`--init comments`, not exclusions.
+`comment-block-exclude` holds `morphdom-umd.js` and the files
+imported verbatim from shakenfist/development
+(`tools/ci-prune-reviews.sh`, `tools/review-tracking.sh` and the
+copied workflows): their comments can only be shortened upstream.
+The local scripts with oversize blocks (`tools/vendor.sh` and
+`tools/verify-vendor-deps.sh`) take baseline entries, not exclusions.
 
 ## The test suite
 

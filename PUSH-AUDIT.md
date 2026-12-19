@@ -158,8 +158,12 @@ copy lives in shakenfist/development at
     `pre-commit run --all-files` in `functional-tests.yml`; its
     baseline, `tools/source-size-baseline`, is empty, because no file
     here is over 1,500 lines yet. The ratchet's comment-block half
-    (`tools/comment-block-baseline`, `tools/comment-block-exclude`)
-    is not adopted: blocks are noted, not enforced. The vendored
+    is enforced: a change that lengthens a comment block over 15
+    lines, or adds one, fails the hook until its file's entry in
+    `tools/comment-block-baseline` is raised by hand, with the reason
+    in the pull request description. Check that description for each
+    raised entry. `tools/comment-block-exclude` holds the vendored
+    bundle and the files copied from development. The vendored
     `lit-core.min.js` and `morphdom-umd.js` are listed in
     `tools/source-size-exclude` as vendored trees. `sf.css` is already past 800 lines: a change that
     grows it is the moment to ask whether a group of primitives should

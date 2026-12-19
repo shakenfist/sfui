@@ -24,8 +24,8 @@ repository-only:
   bundles against pinned digests, gating both the pre-commit run
   and `vendor.sh`), `source-size-ratchet.py` (stops a source file
   over 1,500 lines growing without a reviewed edit to
-  `source-size-baseline`, and has an optional, unadopted second
-  ratchet over long comment blocks; an import from
+  `source-size-baseline`, and a second ratchet holds long comment
+  blocks to `comment-block-baseline`; an import from
   shakenfist/development's template, so re-synced rather than
   edited here).
 - `tests/` -- pytest suite: Playwright browser tests for the
