@@ -90,8 +90,8 @@ or `length` to choose which baseline to write.
 
 `comment-block-exclude` holds `morphdom-umd.js` and the files
 imported verbatim from shakenfist/development
-(`tools/ci-prune-reviews.sh`, `tools/review-tracking.sh` and the
-copied workflows): their comments can only be shortened upstream.
+(`tools/source-size-ratchet.py`, `tools/ci-prune-reviews.sh`,
+`tools/review-tracking.sh` and the copied workflows): their comments can only be shortened upstream.
 The local scripts with oversize blocks (`tools/vendor.sh` and
 `tools/verify-vendor-deps.sh`) take baseline entries, not exclusions.
 
