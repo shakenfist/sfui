@@ -27,6 +27,8 @@ include = [
     # with the reason it is not reviewed here. No pattern above matches
     # it, so it is named.
     'tools/source-size-exclude',
+    # The comment-block pass's equivalent, in the same form.
+    'tools/comment-block-exclude',
 ]
 
 # Named here rather than merely left out of include above, so that
@@ -57,6 +59,9 @@ exclude = [
     # 1,500 lines -- are one-line diffs reviewed in the pull request
     # that makes them, with the reason in its description.
     'tools/source-size-baseline',
+    # The comment-block pass's baseline, rewritten by the same tool and
+    # edited by hand the same way.
+    'tools/comment-block-baseline',
     '.gitignore',           # tool configuration, no behaviour of its own
     'LICENSE',              # verbatim licence text
 ]
