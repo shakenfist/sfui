@@ -22,10 +22,11 @@ repository-only:
   `consistency-check.py` (the mechanical design-system rules),
   `verify-vendor-deps.sh` (hashes the vendored Lit and morphdom
   bundles against pinned digests, gating both the pre-commit run
-  and `vendor.sh`), `source-size-ratchet.py` (stops a source file
-  over 1,500 lines growing without a reviewed edit to
-  `source-size-baseline`, and a second ratchet holds long comment
-  blocks to `comment-block-baseline`; an import from
+  and `vendor.sh`), `source-size-ratchet.py` (stops a file in
+  `source-size-baseline` growing more than 5% past its entry, or a
+  new source file crossing 1,500 lines, without a reviewed edit to
+  that baseline, and a second ratchet holds long comment blocks to
+  `comment-block-baseline` with no headroom; an import from
   shakenfist/development's template, so re-synced rather than
   edited here).
 - `tests/` -- pytest suite: Playwright browser tests for the

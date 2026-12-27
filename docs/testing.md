@@ -50,20 +50,22 @@ shakenfist/development's `templates/source-size-ratchet/` and
 must stay byte-identical to it: fix it there and re-sync, so
 that one review of the template is a review of every copy. It
 counts the lines of every tracked source file -- JavaScript,
-CSS, Python and shell here -- and fails when one is longer than
-its entry in `tools/source-size-baseline`, or crosses 1,500
-lines with no entry at all.
+CSS, Python and shell here -- and fails when one is more than
+5% longer than its entry in `tools/source-size-baseline`, or
+crosses 1,500 lines with no entry at all. An entry is a floor,
+not the file's exact length, so modest growth needs no edit.
 
 The baseline is empty today, because no file here is over 1,500
 lines. When one gets there, the pull request that takes it over
 adds its line, sorted by path, and says in its description why
 the file should grow rather than split; a later pull request
-that grows it further raises the entry the same way. That hand
-edit is the point of the baseline: growth that only shows up
-across fifty diffs is invisible to a review scoped to one, and
-a one-line baseline diff is not. Shrinking needs no edit --
-`tools/source-size-ratchet.py --update` lowers entries and drops
-files that fell under the threshold, and never raises one.
+that takes it past its 5% headroom raises the entry the same
+way. That hand edit is the point of the baseline: growth that
+only shows up across fifty diffs is invisible to a review
+scoped to one, and a one-line baseline diff is not. Shrinking
+needs no edit -- `tools/source-size-ratchet.py --update` lowers
+entries and drops files that fell under the threshold, and
+never raises one.
 
 `tools/source-size-exclude` holds the vendored bundles, which
 nobody reviews here and which therefore owe no reason for their
