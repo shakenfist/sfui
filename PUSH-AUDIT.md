@@ -120,6 +120,11 @@ lives in shakenfist/development at
   about startup or configuration, needs none of this.
 <!-- shared-block-end -->
 
+!!! note "In this project"
+
+    sfui has no server or request path; its only output is tooling
+    diagnostics, so this block applies to nothing today.
+
 <!-- shared-block: source-file-size v3 -->
 Source file size (shared block; do not edit -- the canonical
 copy lives in shakenfist/development at
@@ -361,6 +366,18 @@ canonical copy lives in shakenfist/development at
   or to tests which sit outside a Python package.
 <!-- shared-block-end -->
 
+!!! note "In this project"
+
+    sfui's `tests/` is not a Python package (there is no
+    `pyproject.toml`), so the `tools/` directory rule does not apply
+    and the mixed directory is not a finding. `test_components.py`,
+    `test_page_styles.py` and `test_theme.py` guard the product;
+    `test_consistency.py`, `test_vendor.py` and
+    `test_verify_vendor_deps.py` guard this repository's tooling. The
+    shared helper, `tests/conftest.py`, sits above both and is
+    imported by bare name (`import conftest`), so moving test files
+    into a subdirectory would break that import.
+
 <!-- shared-block: evidence-controls v1 -->
 Evidence discipline (shared block; do not edit -- the canonical
 copy lives in shakenfist/development at
@@ -476,6 +493,12 @@ canonical copy lives in shakenfist/development at
   here, or as a plan of its own -- and leave the decision with
   the operator.
 <!-- shared-block-end -->
+
+!!! note "In this project"
+
+    sfui has no `docs/reading-guide.md`, so this block is dormant.
+    Whether the fleet's `reading-guide` criterion asks sfui for one
+    is decided in shakenfist/development.
 
 <!-- shared-block: diagram-discipline v1 -->
 Diagram discipline (shared block; do not edit -- the canonical
