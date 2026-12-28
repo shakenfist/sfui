@@ -157,6 +157,18 @@ copy lives in shakenfist/development at
   a marker whose reason is only brevity or convenience, is a finding.
 <!-- shared-block-end -->
 
+!!! note "In this project"
+
+    sfui is a front-end repository, so most embedding here is a
+    container's own facility and not a finding: JavaScript passed to
+    Playwright's `page.evaluate` and `wait_for_function` (the only way
+    a browser test reaches into the page), Lit's `html` and `css`
+    tagged templates, and inline `<script>` and `<style>` in the
+    `tests/pages/` harness pages. A multi-line evaluated program
+    belongs in a harness page. What the block looks for is a shell
+    script in a Python string in `tools/`, or Python in a heredoc in
+    `tools/*.sh`; there are none today.
+
 <!-- shared-block: source-file-size v3 -->
 Source file size (shared block; do not edit -- the canonical
 copy lives in shakenfist/development at
