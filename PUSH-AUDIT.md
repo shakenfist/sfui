@@ -164,10 +164,15 @@ copy lives in shakenfist/development at
     Playwright's `page.evaluate` and `wait_for_function` (the only way
     a browser test reaches into the page), Lit's `html` and `css`
     tagged templates, and inline `<script>` and `<style>` in the
-    `tests/pages/` harness pages. A multi-line evaluated program
-    belongs in a harness page. What the block looks for is a shell
-    script in a Python string in `tools/`, or Python in a heredoc in
-    `tools/*.sh`; there are none today.
+    `tests/pages/` harness pages, and the inline `<script>` in
+    `demo.html` (HTML's own facility; the gallery is deliberately
+    served as one reviewable, non-distributable file). A multi-line
+    evaluated program that is logic, rather than property setup or a
+    single geometry measurement beside its assertion, belongs in a
+    harness page. What the block looks for is a shell script in a
+    Python string in `tools/`, Python in a heredoc in `tools/*.sh`, or
+    a `run:` step in `.github/workflows/` that grows an inline Python
+    program or a long shell program.
 
 <!-- shared-block: source-file-size v3 -->
 Source file size (shared block; do not edit -- the canonical
