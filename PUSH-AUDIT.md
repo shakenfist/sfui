@@ -81,6 +81,7 @@ reviewer reports back:
 ```
 git fetch origin
 range="${AUDIT_RANGE:-origin/develop...HEAD}"
+: "${range:?resolve the range first}"
 patch=$(mktemp "${TMPDIR:-/tmp}/sfui-audit.XXXXXX")
 git diff --stat "$range"
 git diff --shortstat "$range"
@@ -88,10 +89,16 @@ git diff "$range" > "$patch"
 echo "range: $range  patch: $patch"
 ```
 
-Give each reviewer the contents of the `range:` line and the one-line
-`--shortstat` figures. A reviewer that reports an empty diff, or totals
-that differ, did not audit the branch. The per-file `--stat` table is
-for you: it has no single number to compare.
+Give each reviewer the contents of the `range:` line and the
+one-line `--shortstat` figures. A reviewer that reports an empty
+diff, or totals that differ, did not audit the branch. The
+per-file `--stat` table is for you; its final summary line is
+exactly what `--shortstat` prints, and that one line is what the
+reviewer reports back.
+
+The patch file is the "or a patch file made from it" option in
+the rule above: hand `$patch` to a reviewer that cannot run git
+itself (a sub-agent), and remove it when the audit is done.
 
 ### Design-system conformance
 
