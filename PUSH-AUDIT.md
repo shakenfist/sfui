@@ -15,6 +15,8 @@ worth spending on if wave 1 passes.
 quality, and documentation review. These need a reader, not
 a grep.
 
+## The audit range
+
 <!-- shared-block: audit-range-rule v1 -->
 Audit range (shared block; do not edit -- the canonical copy lives
 in shakenfist/development at
@@ -70,18 +72,24 @@ wave 2.
 
 ## Wave 2: Judgment checks
 
-Resolve the range once; the totals it prints are what each
+Resolve the range once; the figures it prints are what each
 reviewer reports back:
 
 ```
 git fetch origin
+patch=$(mktemp -t sfui-audit.XXXXXX)
 git diff --stat "${AUDIT_RANGE:-origin/develop...HEAD}"
-git diff "${AUDIT_RANGE:-origin/develop...HEAD}" > /tmp/sfui-audit.patch
+git diff --shortstat "${AUDIT_RANGE:-origin/develop...HEAD}"
+git diff "${AUDIT_RANGE:-origin/develop...HEAD}" > "$patch"
+echo "range: ${AUDIT_RANGE:-origin/develop...HEAD}  patch: $patch"
 ```
 
-Give each reviewer below the range string `origin/develop...HEAD`
-(or `/tmp/sfui-audit.patch`) and these totals. A reviewer that
-reports an empty diff or different totals did not audit the branch.
+Give each reviewer below what that last line printed -- the resolved
+range and the patch file, not the literal default, which is the wrong
+range whenever `AUDIT_RANGE` was set -- and the one-line `--shortstat`
+figures. A reviewer that reports an empty diff, or totals that differ
+from that line, did not audit the branch. The per-file `--stat` table
+is for you, not for them: it has no single number to compare.
 
 ### Design-system conformance
 
