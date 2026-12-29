@@ -76,7 +76,12 @@ reviewer reports back:
 ```
 git fetch origin
 git diff --stat "${AUDIT_RANGE:-origin/develop...HEAD}"
+git diff "${AUDIT_RANGE:-origin/develop...HEAD}" > /tmp/sfui-audit.patch
 ```
+
+Give each reviewer below the range string `origin/develop...HEAD`
+(or `/tmp/sfui-audit.patch`) and these totals. A reviewer that
+reports an empty diff or different totals did not audit the branch.
 
 ### Design-system conformance
 
