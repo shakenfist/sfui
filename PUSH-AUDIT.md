@@ -50,6 +50,9 @@ in shakenfist/development at
 
     sfui's default branch is `develop`, so the range is
     `"${AUDIT_RANGE:-origin/develop...HEAD}"`, after `git fetch origin`.
+    Commit everything first: the range is over commits, so work still in
+    the working tree or the index is audited by wave 1 and invisible to
+    wave 2.
 
 ## Wave 1: Mechanical checks
 
@@ -77,19 +80,18 @@ reviewer reports back:
 
 ```
 git fetch origin
-patch=$(mktemp -t sfui-audit.XXXXXX)
-git diff --stat "${AUDIT_RANGE:-origin/develop...HEAD}"
-git diff --shortstat "${AUDIT_RANGE:-origin/develop...HEAD}"
-git diff "${AUDIT_RANGE:-origin/develop...HEAD}" > "$patch"
-echo "range: ${AUDIT_RANGE:-origin/develop...HEAD}  patch: $patch"
+range="${AUDIT_RANGE:-origin/develop...HEAD}"
+patch=$(mktemp "${TMPDIR:-/tmp}/sfui-audit.XXXXXX")
+git diff --stat "$range"
+git diff --shortstat "$range"
+git diff "$range" > "$patch"
+echo "range: $range  patch: $patch"
 ```
 
-Give each reviewer below what that last line printed -- the resolved
-range and the patch file, not the literal default, which is the wrong
-range whenever `AUDIT_RANGE` was set -- and the one-line `--shortstat`
-figures. A reviewer that reports an empty diff, or totals that differ
-from that line, did not audit the branch. The per-file `--stat` table
-is for you, not for them: it has no single number to compare.
+Give each reviewer the contents of the `range:` line and the one-line
+`--shortstat` figures. A reviewer that reports an empty diff, or totals
+that differ, did not audit the branch. The per-file `--stat` table is
+for you: it has no single number to compare.
 
 ### Design-system conformance
 
