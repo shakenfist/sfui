@@ -15,6 +15,45 @@ worth spending on if wave 1 passes.
 quality, and documentation review. These need a reader, not
 a grep.
 
+## The audit range
+
+<!-- shared-block: audit-range-rule v1 -->
+Audit range (shared block; do not edit -- the canonical copy lives
+in shakenfist/development at
+`templates/shared-blocks/audit-range-rule.md`):
+
+- Fetch first. The default range runs from the remote-tracking
+  default branch to `HEAD`, with three dots. Never diff against a
+  local branch: a stale one silently adds other people's work to the
+  audit.
+- Write each command's range as
+  `"${AUDIT_RANGE:-origin/<default-branch>...HEAD}"`, with this
+  repository's default branch spelled out. A bare `$AUDIT_RANGE`
+  that is unset leaves `git diff` comparing the working tree with
+  the index, which is empty on a clean checkout, so every check
+  passes over nothing.
+- Work that has already landed is outside the default range. Audit
+  it from its recorded landings: `<sha>^1..<sha>` for a merge
+  commit, `<first>^..<last>` for commits that landed directly. Read
+  several landings one at a time and pool the findings, or read the
+  union of their diffs. Never use one span from the first landing to
+  the last: it also holds unrelated work.
+- A sub-agent's shell inherits nothing. Give every reviewer the
+  resolved range, or a patch file made from it, including when
+  another document sends a reviewer to a brief in this file.
+- Every review reports the insertions and deletions it read. An
+  empty diff, or totals that do not match the range, means the work
+  was not audited, not that it passed.
+<!-- shared-block-end -->
+
+!!! note "In this project"
+
+    sfui's default branch is `develop`, so the range is
+    `"${AUDIT_RANGE:-origin/develop...HEAD}"`, after `git fetch origin`.
+    Commit everything first: the range is over commits, so work still in
+    the working tree or the index is audited by wave 1 and invisible to
+    wave 2.
+
 ## Wave 1: Mechanical checks
 
 ```
@@ -35,6 +74,31 @@ If either fails, fix the cause and re-run before spending on
 wave 2.
 
 ## Wave 2: Judgment checks
+
+Resolve the range once; the figures it prints are what each
+reviewer reports back:
+
+```
+git fetch origin
+range="${AUDIT_RANGE:-origin/develop...HEAD}"
+: "${range:?resolve the range first}"
+patch=$(mktemp "${TMPDIR:-/tmp}/sfui-audit.XXXXXX")
+git diff --stat "$range"
+git diff --shortstat "$range"
+git diff "$range" > "$patch"
+echo "range: $range  patch: $patch"
+```
+
+Give each reviewer the contents of the `range:` line and the
+one-line `--shortstat` figures. A reviewer that reports an empty
+diff, or totals that differ, did not audit the branch. The
+per-file `--stat` table is for you; its final summary line is
+exactly what `--shortstat` prints, and that one line is what the
+reviewer reports back.
+
+The patch file is the "or a patch file made from it" option in
+the rule above: hand `$patch` to a reviewer that cannot run git
+itself (a sub-agent), and remove it when the audit is done.
 
 ### Design-system conformance
 
