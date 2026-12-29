@@ -44,6 +44,11 @@ in shakenfist/development at
   was not audited, not that it passed.
 <!-- shared-block-end -->
 
+!!! note "In this project"
+
+    sfui's default branch is `develop`, so the range is
+    `"${AUDIT_RANGE:-origin/develop...HEAD}"`, after `git fetch origin`.
+
 ## Wave 1: Mechanical checks
 
 ```
@@ -64,6 +69,14 @@ If either fails, fix the cause and re-run before spending on
 wave 2.
 
 ## Wave 2: Judgment checks
+
+Resolve the range once; the totals it prints are what each
+reviewer reports back:
+
+```
+git fetch origin
+git diff --stat "${AUDIT_RANGE:-origin/develop...HEAD}"
+```
 
 ### Design-system conformance
 
