@@ -23,6 +23,17 @@
         "verified": true
       }
     },
+    ".github/workflows/prune-reviews.yml": {
+      "sha": "3b39f6a432bce1a569a70659f8e42695631278ae",
+      "date": "2027-01-01",
+      "imported": {
+        "repo": "shakenfist/development",
+        "reviewer": "mikal",
+        "path": ".github/workflows/prune-reviews.yml",
+        "commit": "2c645310c4443b0210e7b1959484a22ef0a50dcf",
+        "verified": true
+      }
+    },
     "renovate.json": {
       "sha": "34bc3ba88cc9475eb7bc7f9ca99d05d0be6a828b",
       "date": "2026-11-17",
